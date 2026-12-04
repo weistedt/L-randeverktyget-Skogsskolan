@@ -55,3 +55,4 @@ x10 police_car,-,-,-,-,-,-,-,- -
 x11 phone_call,car_seat,bus,truck,stroller,-,parked_cars,-,- -
 x12 tablet,game_controller,ice,lighter,first_aid,teddy,tap_water,-,candle -
 # g10b scared och calm är handskurna (rutorna (185,400,415,615) och (400,400,630,615)) ur -
+g_sdk1 sun3,moon3,cloud3,rain3,blueberry3,snowflake3,lake3,star3,birdhouse3 -

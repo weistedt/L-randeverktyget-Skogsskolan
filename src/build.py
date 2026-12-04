@@ -59,14 +59,17 @@ cj += (S / 'chars-tail.js').read_text()
 
 css = (S / 'palette.css').read_text() + '\n' + (S / 'style.css').read_text() + '\n' + (S / 'redesign.css').read_text()
 ORDER = ['glyphs.js', 'art.js', 'art2.js', 'chars.js', 'geodata.js', 'write.js', 'pages.js', 'c-common.js', 'c-matte.js',
-         'c-svenska.js', 'c-eng.js', 'c-geo.js', 'geo-eur.js', 'c-level4.js', 'c-level5.js', 'c-mer.js', 'c-tryg.js', 'c-catalog.js', 'press.js', 'firebase-config.js', 'family.js', 'app.js', 'binderi.js', 'scene.js']
+         'c-svenska.js', 'c-eng.js', 'c-geo.js', 'geo-eur.js', 'c-level4.js', 'c-level5.js', 'c-mer.js', 'c-tryg.js', 'sud-data.js', 'c-sudoku.js', 'c-catalog.js', 'press.js', 'firebase-config.js', 'family.js', 'app.js', 'binderi.js', 'scene.js']
 js = '\n'.join((S / f).read_text() for f in ORDER)
 head = '<title>Skogsskolan</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n'
 PFJS = '<script>\n' + (S / 'vendor' / 'page-flip.browser.js').read_text() + '\n</script>'  # inbäddad och patchad (se vendor/)
 # pdf-lib (MIT) ligger som text och körs först när Bokbinderiet sätter ihop en PDF
 PDFLIB = '<script type="text/plain" id="pdflibsrc">\n' + (S / 'vendor' / 'pdf-lib.min.js').read_text().replace('\ufffd', '\\uFFFD') + '\n</script>'  # U+FFFD som JS-escape (står bara i strängar)
 html = head + FONTS + '\n<style>\n' + css + '\n</style>\n' + (S / 'body.html').read_text() + '\n' + PFJS + '\n' + PDFLIB + '\n<script>\n' + js + '\n</script>\n'
-(DIST / 'skogsskolan.html').write_text(html)
+# Artefakten i claude.ai får vara högst 16 MiB: där ligger pdf-lib som egen fil bredvid sidan (print/pdf-lib.min.js,
+# publiceras tillsammans med tryckfilerna) och hämtas först när Bokbinderiet behöver den. Webbplatsen har den inbäddad.
+(DIST / 'skogsskolan.html').write_text(html.replace(PDFLIB + '\n', ''))
+(DIST / 'pdf-lib.min.js').write_text((S / 'vendor' / 'pdf-lib.min.js').read_text())
 # Egen webbplats (Firebase Hosting): ett helt dokument, dist/web/index.html. Tryckfilerna kopieras till dist/web/print av tools/web.sh.
 WEB = DIST / 'web'; WEB.mkdir(exist_ok=True)
 (WEB / 'index.html').write_text("<!doctype html><html lang='sv'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1,viewport-fit=cover'>"
@@ -96,4 +99,4 @@ if pf_local:
 _local = ("<!doctype html><html lang='sv'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1,viewport-fit=cover'></head><body>" + local + "</body></html>")
 for d in {DIST, SCRATCH}:
     (d / 'local.html').write_text(_local)
-print('built', len(html) // 1024, 'KB')
+print('built', len(html) // 1024, 'KB (artefakten', (DIST / 'skogsskolan.html').stat().st_size // 1024, 'KB av 16384)')

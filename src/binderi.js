@@ -89,7 +89,8 @@ async function bbSave(i){const f=BB.files&&BB.files[i];if(!f)return false;const 
  if(dl){try{await dl.save({filename:f.name,data:f.blob});f.saved=true;bbLogSaved();bbShowFiles();return true}catch(e){const c=e&&e.code;if(c==='declined')return false;if(c==='rate_limited'){toast('Spara den förra filen först.');return false}if(!/unavailable|not_granted|capability/.test(c||'')){toast('Filen kunde inte sparas.');return false}}}
  try{const u=URL.createObjectURL(f.blob);const a=document.createElement('a');a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);f.saved=true;bbLogSaved();bbShowFiles();return true}catch(e){toast('Filen kunde inte sparas här.');return false}}
 
-let PDFLIB=null;function bbPdfLib(){if(!PDFLIB){const s=document.createElement('script');s.textContent=$('pdflibsrc').textContent;document.head.appendChild(s);PDFLIB=window.PDFLib}return PDFLIB}
+/* pdf-lib: inbäddad på webbplatsen, egen fil bredvid sidan i claude.ai-artefakten (storleksgränsen 16 MiB) */
+let PDFLIB=null;async function bbPdfLib(){if(!PDFLIB){const el=$('pdflibsrc');const code=el?el.textContent:await fetch('print/pdf-lib.min.js').then(r=>{if(!r.ok)throw new Error('fetch');return r.text()});const s=document.createElement('script');s.textContent=code;document.head.appendChild(s);PDFLIB=window.PDFLib}return PDFLIB}
 async function bbManifest(){if(BB.man||BB.manErr)return;try{const r=await fetch('print/manifest.json',{cache:'no-cache'});if(!r.ok)throw 0;BB.man=await r.json()}catch(e){BB.manErr=true}if(BB.open)bbRender()}
 async function bbSource(id){if(!BB.src.has(id))BB.src.set(id,fetch('print/'+id+'.pdf').then(r=>{if(!r.ok)throw new Error('fetch');return r.arrayBuffer()}).catch(e=>{BB.src.delete(id);throw e}));return BB.src.get(id)}
 /* namnet ritas med bokens rubrikstil i en bild och läggs på linjen "Den här boken tillhör" */
@@ -101,7 +102,7 @@ async function bbNameImage(name){try{await document.fonts.load('600 150px Fraunc
 const bbSig=()=>JSON.stringify([BB.bid,BB.bind,BB.facit,BB.duplex,BB.name.trim()]);
 async function bbMake(){const p=bbPlan();if(!p||BB.busy)return;BB.busy=true;const sig=bbSig();BB.files=null;bbShowFiles();const btn=$('bbMake');btn.disabled=true;btn.classList.add('working');$('bbStage').querySelector('.mk')?.classList.add('binding');
  const step=t=>{$('bbMakeNote').textContent=t};
- try{step('Hämtar sidorna …');const buf=await bbSource(p.b.id);const {PDFDocument}=bbPdfLib();const src=await PDFDocument.load(buf);
+ try{step('Hämtar sidorna …');const buf=await bbSource(p.b.id);const {PDFDocument}=await bbPdfLib();const src=await PDFDocument.load(buf);
   if(src.getPageCount()!==p.m.pages)throw new Error('count');
   const nm=BB.name.trim();const nimg=nm?await bbNameImage(nm):null;const out=[];
   for(const f of p.files){step(`Binder ${f.label.toLowerCase()} …`);const doc=await PDFDocument.create();doc.setTitle(`${p.b.title} – Skogsskolan`);doc.setAuthor(nm?`${nm}s bok`:'Skogsskolan');doc.setCreator('Skogsskolan · Bokbinderiet');

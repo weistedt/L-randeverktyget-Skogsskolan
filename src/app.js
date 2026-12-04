@@ -369,6 +369,11 @@ document.addEventListener('focusin',e=>{const t=e.target;if(!t.matches||!t.match
  if(!kHas(t,kDir))kDir=kDir==='A'?'D':'A';kLast=t;kSel(t)});
 /* fångas före det vanliga input-steget så att bara den senaste bokstaven sparas */
 document.addEventListener('input',e=>{const t=e.target;if(t.matches&&t.matches('.kcell input')&&t.value.length>1)t.value=t.value.slice(-1)},true);
+/* sudoku: en siffra eller bokstav per ruta (den senast skrivna gäller); piltangenterna flyttar mellan rutorna */
+document.addEventListener('input',e=>{const t=e.target;if(t.matches&&t.matches('input.sdi')&&t.value.length>1)t.value=t.value.slice(-1)},true);
+document.addEventListener('keydown',e=>{const t=e.target;if(!t.matches||!t.matches('.sdk input,.sdf input'))return;const d={ArrowLeft:[0,-1],ArrowRight:[0,1],ArrowUp:[-1,0],ArrowDown:[1,0]}[e.key];if(!d)return;
+ const g=t.closest('.sdk,.sdf'),cells=[...g.children].filter(c=>c.matches('.sc,.fc')),n=Math.round(Math.sqrt(cells.length)),i=cells.indexOf(t.closest('.sc,.fc'));if(i<0)return;let y=Math.floor(i/n),x=i%n;
+ for(;;){y+=d[0];x+=d[1];if(y<0||x<0||y>=n||x>=n)return;const nx=cells[y*n+x].querySelector('input');if(nx){e.preventDefault();nx.focus();return}}});
 document.addEventListener('input',e=>{const t=e.target;if(!t.matches||!t.matches('.kryss input')||!t.value.trim())return;const nx=kStep(t,kDir,1);if(nx)kGo(nx)});
 /* Raden för det hemliga ordet: vidare åt höger, backsteg bakåt */
 const kSw=(t,s)=>{const all=[...t.closest('.ksw').querySelectorAll('input')];return all[all.indexOf(t)+s]};

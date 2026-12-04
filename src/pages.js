@@ -86,7 +86,7 @@ function introPage(b,i){const c=CHAR[b.subj];return shellPg(b,`<div class="pg-in
  <div class="hello">${art(c.poses[c.poses.length-1]||c.art,19)}<div class="bubble">${b.hello}</div></div>
  <div class="goal">${art('star',8)}<div><div class="lbl" style="margin-bottom:.8cqw">Målet med boken</div><b>${b.goal}</b></div></div>
  <div><div class="lbl" style="margin-bottom:2cqw">Min stig · färglägg en sten för varje sida du klarar</div>${stigSvg(b.pages.length)}</div>
- <div style="margin-top:auto"><div class="lbl" style="margin-bottom:1.2cqw">Till den vuxne</div><p class="note" style="font-size:2.9cqw;line-height:1.5">Ta en sida i taget, fem minuter räcker gott. Läs uppgiften högt och låt barnet pröva själv först. Beröm försöket, inte bara svaret. På papper: ringa in det du skulle trycka på.${b.subj==='eng'?' Papper har ingen högtalare. Läs orden högt tillsammans. Uttalet står inom parentes, skrivet som det låter på svenska.':''}${b.facit?' Facit finns längst bak.':''}</p></div>
+ <div style="margin-top:auto"><div class="lbl" style="margin-bottom:1.2cqw">Till den vuxne</div><p class="note" style="font-size:2.9cqw;line-height:1.5">Ta en sida i taget, fem minuter räcker gott. Läs uppgiften högt och låt barnet pröva själv först. Beröm försöket, inte bara svaret. På papper: ringa in det du skulle trycka på.${b.subj==='eng'&&!b.noSay?' Papper har ingen högtalare. Läs orden högt tillsammans. Uttalet står inom parentes, skrivet som det låter på svenska.':''}${b.facit?' Facit finns längst bak.':''}</p></div>
  </div>${footer(b,i,false)}</div>`)}
 /* samma sida i appen och på papper: "tryck" i appen, "ringa in"/"kryssa" osv. på papper */
 const TP=(app,ppr)=>`<span class="tap">${app}</span>${ppr?`<span class="ppr">${ppr}</span>`:''}`;

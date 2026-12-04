@@ -929,3 +929,50 @@ html.fam-on{overflow:hidden}
 .klist li>.karr{position:static; transform:none; flex:none; width:3cqw; height:3cqw}
 .kcol li>span{font-weight:600; letter-spacing:.04em}
 @media print{.karr{stroke:#fff}}
+
+/* ---------- Sudoku (c-sudoku.js) ---------- */
+.sdwrap{flex:1; min-height:0; display:flex; flex-direction:column; align-items:center; justify-content:space-evenly; gap:2.4cqw}
+.sdk{display:grid; grid-template-columns:repeat(var(--n),var(--cs)); grid-template-rows:repeat(var(--n),var(--cs)); flex:none; border:.7cqw solid var(--ink-soft); border-radius:2.6cqw; overflow:hidden; background:#fff; box-shadow:0 .5cqw 1.8cqw rgba(38,50,46,.08)}
+.sdk .sc{position:relative; display:grid; place-items:center; min-width:0; min-height:0; background:#fff; border-right:.24cqw solid var(--rule-2); border-bottom:.24cqw solid var(--rule-2)}
+.sdk .sc.lc{border-right:0} .sdk .sc.lr{border-bottom:0}
+.sdk .sc.br{border-right:.7cqw solid var(--ink-soft)} .sdk .sc.bb{border-bottom:.7cqw solid var(--ink-soft)}
+.sdk .sc.g{background:var(--tint)}
+.sdk .sc.tn{background:color-mix(in srgb,var(--cf) 38%,#fff)}
+.sdk .scg{position:absolute; border:0 dashed color-mix(in srgb,var(--ink) 55%,transparent); pointer-events:none}
+.sdk .sc.dg{background:color-mix(in srgb,var(--a-bluel) 50%,#fff)}
+.sdk .sc.hl{background:var(--a-sunl)}
+.sdk .sc.hl2{background:color-mix(in srgb,var(--a-bluel) 62%,#fff)}
+.sdk .sc.ev{background:color-mix(in srgb,var(--ink) 20%,#fff)}
+.sdk.par .sc.g:not(.ev){background:#fff}
+.sdk .sc.ev.dg{background:color-mix(in srgb,var(--a-blue) 34%,#fff)}
+.sdg{font:500 calc(var(--cs) * .56)/1 var(--f-read); color:var(--ink)}
+.sdl{font:600 calc(var(--cs) * .52)/1 var(--f-read); color:var(--ink)}
+.sdx{font:600 calc(var(--cs) * .27)/1 var(--f-read); color:var(--ink); white-space:nowrap; letter-spacing:-.01em}
+.sdx.w{font-size:calc(var(--cs) * .24)}
+.sdk .sct{position:absolute; left:.55cqw; top:.35cqw; z-index:1; font:700 calc(var(--cs) * .21)/1 var(--f-read); font-style:normal; color:var(--a-bark2); pointer-events:none}
+.sdk input.box.sdi,.sdf input.box.sdi{width:76%; height:76%; padding:0; border:.3cqw solid color-mix(in srgb,var(--rule-2) 80%,#fff); border-radius:1.8cqw; background:#fff; font:500 calc(var(--cs) * .48)/1 var(--f-read); text-transform:uppercase; color:var(--a-berry2); caret-color:var(--sc)}
+.sdk .sc:has(> .sct) input.box{width:70%; height:70%; margin:16% 0 0 8%}
+.sdk input.box.sdw{width:88%; height:64%; padding:0 .4cqw; border:.3cqw solid color-mix(in srgb,var(--rule-2) 80%,#fff); border-radius:1.4cqw; background:#fff; font:500 calc(var(--cs) * .22)/1 var(--f-read); color:var(--a-berry2); caret-color:var(--sc)}
+.sdk input.ok,.sdf input.ok{background-image:none; border-color:var(--a-moss)!important; background-color:#EFF6E8}
+.sdk .sdpk{display:grid; grid-template-columns:1fr 1fr; gap:.2cqw; place-items:center; width:94%; height:94%}
+.sdk .sdpk .sel{padding:.25cqw; border-radius:1.2cqw}
+.sdf{display:grid; flex:none}
+.sdf .fc{display:grid; place-items:center; border:.45cqw solid var(--rule-2); border-radius:2.2cqw; background:#fff}
+.sdf .fc.g{background:var(--tint); border-color:color-mix(in srgb,var(--sc) 30%,var(--rule-2))}
+.sdf .fs{display:grid; place-items:center; font:700 calc(var(--cs) * .38)/1 var(--f-read); color:var(--a-bark2)}
+.sdf .fs.v b{display:block; transform:rotate(90deg)}
+.sdkey{display:flex; gap:5cqw; align-items:center}
+.sdlegend{display:flex; gap:7cqw; font-size:3.5cqw; color:var(--ink-soft)}
+.sdlegend span{display:inline-flex; align-items:center; gap:1.8cqw}
+.sdlegend i{display:inline-block; width:5.4cqw; height:5.4cqw; border:.3cqw solid var(--rule-2); border-radius:1.2cqw; background:#fff}
+.sdlegend i.ev{background:color-mix(in srgb,var(--ink) 20%,#fff)}
+.sdask{display:flex; align-items:center; justify-content:center; gap:2.4cqw 4cqw; flex-wrap:wrap; width:min(100%,86cqw); padding:2cqw 3.4cqw; border-radius:3cqw; background:var(--tint)}
+.sdask .p{margin:0; font-size:3.6cqw; flex:1 1 30cqw; text-wrap:pretty}
+.sdask.col{flex-direction:column; align-items:stretch}
+.sdask.col .p{flex:none}
+.sdopts{display:flex; gap:3cqw; align-items:center}
+.sdopts .word{white-space:nowrap}
+.sdriddle{display:block; margin-bottom:1cqw; font-style:normal; color:var(--ink)}
+.sdbank{display:flex; gap:2cqw; flex-wrap:wrap; justify-content:center}
+.pb-own{flex:1; display:flex; align-items:center; justify-content:center}
+@media print{.sdk,.sdf{box-shadow:none}}
